@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>AT | منصة الاختبارات والتدريب</title>
+<meta name="claude:search" content="موقع اختبارات وتدريب تفاعلي لمقرري تصميم برامج الحاسب الآلي وقواعد البيانات. يوجد وضع اختبار بمؤقت ووضع تدريب بتصحيح فوري وصور قابلة للتكبير. التصميم أسود وذهبي وأحمر بحركة وعلامة مائية AT متحركة.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--g:#f5c542;--g2:#d4af37;--r:#e11d48;--bg:#050505;--c:#111;--t:#f4f1ea;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--t);font-family:Tahoma,"Segoe UI",Arial,sans-serif;min-height:100%}
+.bg{position:fixed;inset:-30%;z-index:0;pointer-events:none;will-change:transform;background:radial-gradient(circle at 20% 30%,rgba(245,197,66,.15),transparent 35%),radial-gradient(circle at 80% 25%,rgba(225,29,72,.17),transparent 35%),radial-gradient(circle at 50% 85%,rgba(212,175,55,.1),transparent 40%);animation:bg 18s ease-in-out infinite alternate}
+@keyframes bg{to{transform:translate3d(6%,4%,0) rotate(12deg) scale(1.15)}}
+.wm{position:fixed;inset:0;display:grid;place-items:center;z-index:1;pointer-events:none;font-weight:900;font-size:min(55vw,48vh);letter-spacing:.06em;font:italic 900 min(50vw,44vh) "Trebuchet MS","Segoe UI",sans-serif;opacity:.05;will-change:transform}
+.wm b{background:linear-gradient(110deg,var(--g),var(--r),var(--g2),var(--r),var(--g));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite,fl 9s ease-in-out infinite alternate;display:block}
+@keyframes sh{to{background-position:-300% 0}}
+@keyframes fl{from{transform:translate3d(-6%,-4%,0) rotate(-6deg) scale(.95)}to{transform:translate3d(6%,4%,0) rotate(6deg) scale(1.08)}}
+.badge{position:fixed;left:14px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:5;pointer-events:none;font:italic 800 32px "Trebuchet MS","Segoe UI",sans-serif;letter-spacing:.14em;background:linear-gradient(110deg,var(--g),#fff2b0,var(--r),var(--g));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 8px rgba(245,197,66,.55));animation:sh 4s linear infinite,pl2 2.8s ease-in-out infinite}
+@keyframes pl2{50%{transform:translateY(-5px) scale(1.07)}}
+#th{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:10px;z-index:6;padding:6px 11px;border-radius:50%}
+@keyframes pl{50%{transform:scale(1.12);box-shadow:0 0 30px rgba(225,29,72,.8)}}
+main{position:relative;z-index:2;max-width:720px;margin:0 auto;padding:16px 14px 70px}
+h1{text-align:center;margin:10px 0 4px;font-size:clamp(26px,7vw,40px);background:linear-gradient(100deg,var(--g),var(--r),var(--g),var(--r));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 7s linear infinite}
+.sub{text-align:center;color:#bbb;margin:0 0 18px}
+.card{position:relative;background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.025));-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border-radius:26px;padding:16px;margin:12px 0;border:1px solid rgba(255,255,255,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.05),0 12px 32px rgba(0,0,0,.55);isolation:isolate}
+.card::before{content:"";position:absolute;inset:0;border-radius:26px;pointer-events:none;z-index:-1;background:radial-gradient(120% 55% at 0% 0%,rgba(255,255,255,.16),transparent 55%)}
+h3{margin:0 0 10px;color:var(--g)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip,.btn,.opt{font:inherit;color:var(--t);cursor:pointer;border:1px solid rgba(255,255,255,.17);background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 12px rgba(0,0,0,.35);border-radius:18px;padding:10px 14px;transition:transform .15s,background .2s,border-color .2s}
+.chip:active,.btn:active,.opt:active{transform:scale(.97)}
+.chip.on{background:linear-gradient(120deg,var(--g),var(--r));color:#000;font-weight:700;border-color:transparent}
+.btn.go{width:100%;padding:15px;font-size:18px;font-weight:800;color:#000;border:0;background:linear-gradient(110deg,var(--g),var(--r),var(--g2));background-size:250% 100%;animation:sh 5s linear infinite}
+.btn.sm{padding:10px 18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700}
+.tag{background:#222;color:var(--g);padding:4px 10px;border-radius:20px;font-size:13px}
+.tm{font:800 20px monospace;color:var(--g);direction:ltr}
+.tm.low{color:var(--r);animation:pl 1s infinite}
+.bar{height:6px;background:#222;border-radius:6px;overflow:hidden;margin-bottom:10px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--r));transition:width .3s}
+h2{font-size:19px;line-height:1.7;margin:12px 0}
+.opts{display:grid;gap:9px}
+.opt{text-align:right;line-height:1.6;font-size:16px}
+.opt.sel{border-color:var(--g);background:rgba(245,197,66,.2)}
+.opt.ok{background:rgba(34,197,94,.24);border-color:#22c55e}
+.opt.no{background:rgba(225,29,72,.26);border-color:var(--r)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.fig{background:#000;border:1px solid #333;border-radius:12px;padding:8px;cursor:zoom-in;position:relative;margin:8px 0}
+.fig::after{content:"🔍 اضغط للتكبير";position:absolute;top:6px;left:8px;font-size:12px;color:var(--g)}
+.fig svg{display:block;margin:auto;max-height:230px;width:100%}
+#lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.93);display:none;place-items:center;padding:14px;cursor:zoom-out;overflow:auto}
+#lb.on{display:grid}
+#lb svg{width:min(96vw,900px);height:auto;max-height:92vh}
+svg text{fill:#fff;font:14px Tahoma,Arial,sans-serif}
+svg rect,svg polygon{fill:#141414;stroke:#f5c542;stroke-width:2}
+svg line,svg path{stroke:#e11d48;stroke-width:2;fill:none}
+.sc{text-align:center}
+.ring{width:150px;height:150px;border-radius:50%;margin:10px auto;display:grid;place-items:center;font:900 34px Georgia;background:conic-gradient(var(--g) calc(var(--p)*1%),#222 0)}
+.ring span{width:122px;height:122px;border-radius:50%;background:#111;display:grid;place-items:center}
+.rv{border-right:4px solid var(--r);padding:8px 10px;margin:8px 0;background:rgba(255,255,255,.06);border-radius:12px;line-height:1.7}
+.rv small{color:#22c55e;display:block}
+input{font:inherit;color:var(--t);width:100%;padding:12px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);margin-bottom:10px;outline:0}
+.lt input{background:rgba(255,255,255,.75);border-color:rgba(0,0,0,.15)}
+.lt{--bg:#efe9dc;--t:#1b1410}
+.lt .card{background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(255,255,255,.35));border-color:rgba(255,255,255,.9);box-shadow:inset 0 1px 0 #fff,0 12px 30px rgba(120,90,40,.2)}
+.lt .chip,.lt .btn,.lt .opt{background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(255,255,255,.4));border-color:rgba(0,0,0,.12);box-shadow:inset 0 1px 0 #fff,0 4px 10px rgba(0,0,0,.08)}
+.lt .chip.on{background:linear-gradient(120deg,var(--g),var(--r));color:#000}
+.lt .btn.go{background:linear-gradient(110deg,var(--g),var(--r),var(--g2));background-size:250% 100%;color:#000}
+.lt .opt.sel{background:rgba(245,197,66,.4)}.lt .opt.ok{background:rgba(34,197,94,.3)}.lt .opt.no{background:rgba(225,29,72,.28)}
+.lt .sub,.lt .rv{color:#333}.lt .rv{background:rgba(0,0,0,.05)}
+.lt .tag{background:rgba(0,0,0,.07);color:#8a6a00}.lt h3,.lt .tm{color:#8a6a00}
+.lt .fig{background:#fff}.lt svg text{fill:#111}.lt svg rect,.lt svg polygon{fill:#fff8e1}
+.lt #lb svg text{fill:#fff}.lt #lb svg rect,.lt #lb svg polygon{fill:#141414}
+.lt .ring span{background:#efe9dc}.lt .bar{background:rgba(0,0,0,.12)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:30s!important}}
+
+.wm b{animation:fl 14s ease-in-out infinite alternate!important;background-size:100% 100%!important}
+.badge{animation:pl2 3s ease-in-out infinite!important;background-size:100% 100%!important;filter:none!important}
+h1,.btn.go{animation:none!important;background-size:100% 100%!important}
+.chip,.btn,.opt,.card{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.card{background:linear-gradient(135deg,rgba(44,44,50,.88),rgba(20,20,24,.88))}
+.lt .card{background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(255,255,255,.65))}
+.bg{animation-duration:30s!important}
+
+.bg,.wm b,.badge{animation:none!important}
+.bg{inset:0!important;transform:none!important}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="wm"><b>AT</b></div><div class="badge">AT</div>
+<button id="th" class="btn" data-a="theme">☀️</button><main id="app"><p style="text-align:center;padding:40px;color:#f5c542">⏳ جاري التحميل...</p></main><div id="lb"></div>
+<script>window.onerror=function(m,u,l){var a=document.getElementById("app");if(a)a.innerHTML='<div style="padding:20px;direction:ltr;color:#f87171;word-break:break-all">Error: '+m+" (line "+l+")</div>"};</script>
+<script>
+const SV=(w,h,b)=>`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg"><defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0L8,4L0,8" style="fill:#e11d48;stroke:none"/></marker></defs>${b}</svg>`;
+const bx=(k,x,y,w,h,t)=>{const m=x+w/2;let p=k=='o'?`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h/2}"/>`:k=='r'?`<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`:k=='p'?`<polygon points="${x+14},${y} ${x+w},${y} ${x+w-14},${y+h} ${x},${y+h}"/>`:`<polygon points="${m},${y} ${x+w},${y+h/2} ${m},${y+h} ${x},${y+h/2}"/>`;return p+`<text x="${m}" y="${y+h/2+5}" text-anchor="middle">${t}</text>`};
+const ar=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#a)"/>`;
+const F={
+f1:SV(280,330,bx('o',80,5,120,34,'البداية')+ar(140,39,140,55)+bx('p',50,55,180,36,'اقرأ ثلاث أعداد A,B,C')+ar(140,91,140,110)+bx('r',50,110,180,36,'Sum = A + B + C')+ar(140,146,140,165)+bx('r',50,165,180,36,'Avg = Sum / 3')+ar(140,201,140,220)+bx('p',50,220,180,36,'اعرض Avg')+ar(140,256,140,275)+bx('o',80,275,120,34,'النهاية')),
+f3:SV(300,380,bx('o',90,5,120,32,'البداية')+ar(150,37,150,50)+bx('p',60,50,180,34,'اقرأ الدرجة')+ar(150,84,150,100)+bx('d',70,100,160,76,'الدرجة >= 50 ؟')+`<path d="M70 138H35V210"/><path d="M230 138H265V210" marker-end="url(#a)"/>`+ar(35,198,35,212)+`<text x="50" y="130">لا</text><text x="245" y="130">نعم</text>`+bx('r',0,212,100,34,'النتيجة = راسب')+bx('r',200,212,100,34,'النتيجة = ناجح')+`<path d="M50 246V270H150M250 246V270H150"/>`+ar(150,270,150,284)+bx('p',60,284,180,34,'اعرض النتيجة')+ar(150,318,150,334)+bx('o',90,334,120,32,'النهاية')),
+db:SV(320,190,`<text x="160" y="16" text-anchor="middle">القسم</text>`+[['Dep_Id',0],['Dep_name',1],['Location',2]].map(([t,i])=>bx('r',20+i*93,24,93,34,t)).join('')+`<text x="160" y="104" text-anchor="middle">الموظف</text>`+['Emp_id','E_name','Age','D_Id'].map((t,i)=>bx('r',10+i*75,112,75,34,t)).join('')+`<text x="160" y="176" text-anchor="middle">Dep_Id و Emp_id مفاتيح رئيسية</text>`)
+};
+const m=(s,q,o,a,g)=>({s,q,o,a,g,t:0}),t=(s,q,a)=>({s,q,o:['صواب','خطأ'],a:a?0:1,t:1});
+const Q=[
+m('p','تتكون دورة معالجة البيانات بالترتيب من:',['الإدخال ثم المعالجة ثم الإخراج','المعالجة ثم الإدخال ثم الإخراج','الإخراج ثم المعالجة ثم الإدخال','الإدخال ثم الإخراج ثم المعالجة'],0),
+m('p','الوحدة التي تعد «عقل الحاسب» والمسؤولة عن تنفيذ العمليات هي:',['وحدة المعالجة المركزية CPU','لوحة المفاتيح','الشاشة','الطابعة'],0),
+m('p','تتكون لغة الآلة من:',['كلمات إنجليزية','رموز وحروف','أرقام الصفر والواحد فقط','أرقام عشرية'],2),
+m('p','المفسر Interpreter:',['يقرأ الكود وينفذه سطرا بسطر ويتوقف عند أول خطأ','ينتج دائما ملفا تنفيذيا مستقلا','يقرأ الكود كله دفعة واحدة','لا يتحقق من الأخطاء'],0),
+m('p','أخطاء قواعد اللغة (Syntax Errors) هي:',['أخطاء تحدث أثناء التشغيل فقط','أخطاء في نتائج العمليات الحسابية','مخالفة قواعد اللغة البرمجية وتمنع ترجمة البرنامج','أخطاء في الأجهزة'],2),
+m('p','توقف برنامج فجأة عند إدخال المستخدم صفرا في خانة المقسوم عليه. نوع الخطأ:',['خطأ تشغيل','خطأ نحوي','خطأ منطقي','خطأ في التعليقات'],0),
+m('p','أخطر الأخطاء على الشركات داخل البرنامج هي:',['الأخطاء النحوية','أخطاء التشغيل','الأخطاء الإملائية في التعليقات','الأخطاء المنطقية'],3),
+m('p','الترتيب الصحيح لخطوات حل المشكلة البرمجية:',['تصميم الحل، تحديد المشكلة، تحليل المشكلة، كتابة الأكواد، الاختبار','تحديد المشكلة، كتابة الأكواد، تحليل المشكلة، تصميم الحل','تحليل المشكلة، تحديد المشكلة، كتابة الأكواد، تصميم الحل','تحديد المشكلة، تحليل المشكلة، تصميم الحل، كتابة الأكواد، الاختبار، التشغيل الفعلي، الصيانة'],3),
+m('p','الخوارزمية Algorithm هي:',['رسم بأشكال هندسية','لغة برمجة عالية المستوى','ملف تنفيذي','تسلسل منطقي وخطوات متتالية مرتبة بدقة لحل مشكلة'],3),
+m('p','في خريطة التدفق، الشكل المناسب للسؤال «هل قيمة الفاتورة أكبر من 1000؟» هو:',['مستطيل','متوازي أضلاع','معين','بيضاوي'],2),
+m('p','في الشكل، إذا كان المدخل 77 فإن خرج البرنامج هو:',['كلمة «النتيجة»','كلمة «ناجح»','كلمة «راسب»','لا شيء'],1,'f3'),
+m('p','في الشكل، إذا كان المدخل 30 فإن خرج البرنامج هو:',['كلمة «النتيجة»','كلمة «ناجح»','كلمة «راسب»','لا شيء'],2,'f3'),
+m('p','في الشكل، ما قيمة Avg عندما (A=5, B=10, C=15)؟',['15','30','10','5'],2,'f1'),
+m('p','قيمة الزيادة (Step) في الحلقة التكرارية هي:',['أمر الإدخال','تحديث قيمة العداد في نهاية كل دورة مثل i = i + 1','شرط التوقف','بداية البرنامج'],1),
+m('p','أي الأسماء التالية يقبله المترجم كاسم متغير؟',['Total Price','2price','Net-Salary','Total_1'],3),
+m('p','قيمة X بعد تنفيذ التعبير X = 5 + 2 * 3 هي:',['21','10','11','17'],2),
+m('p','قيمة المتغير Y بعد: Dim Y As Integer = 4 ثم Y += 1 ثم Y *= 2:',['10','9','8','5'],0),
+m('p','إذا لم تذكر كلمة Step في حلقة For...Next فإن:',['العداد يزيد بمقدار 1 تلقائيا','العداد لا يتغير','العداد يزيد بمقدار 2','يظهر خطأ لغوي'],0),
+m('p','عدد دورات الحلقة For i = 2 To 100 Step 2 هو:',['100 دورة','50 دورة','51 دورة','دورتان'],1),
+m('p','نتيجة الشرط i Mod 2 = 0 عندما تكون قيمة i تساوي 7:',['True','0','1','False'],3),
+m('p','وصف لغة Visual Basic بأنها «حدثية Event-driven» يعني أن:',['الكود يعمل فور فتح الجهاز','الكود ينفذ كله دفعة واحدة','البرنامج لا يتعامل مع المستخدم','الكود لا يعمل إلا عند وقوع حدث مثل ضغط زر'],3),
+m('p','النافذة التي تحوي العناصر الجاهزة مثل Label و TextBox و Button هي:',['نافذة الخصائص','صندوق الأدوات Toolbox','مصمم النموذج','محرر الكود'],1),
+m('p','نوع البيانات المناسب لتخزين القيم المنطقية True/False هو:',['Char','Decimal','Boolean','Date'],2),
+m('p','إذا كتبنا For i = 1 To 9 لطباعة الأرقام من 1 إلى 10 فإن الناتج:',['الأرقام من 1 إلى 10','الأرقام من 1 إلى 9 فقط ويستبعد 10','لا يعمل البرنامج','حلقة لا نهائية'],1),
+t('p','وحدة المعالجة المركزية CPU مسؤولة عن التخزين الدائم للبيانات.',0),
+t('p','لوحة المفاتيح والفأرة من وحدات الإدخال.',1),
+t('p','يكتشف المترجم أخطاء التشغيل قبل بدء تشغيل البرنامج.',0),
+t('p','الخطأ المنطقي لا يوقف البرنامج لكنه يعطي نتائج خاطئة.',1),
+t('p','يجوز تغيير قيمة الثابت بعد الإعلان عنه داخل الكود.',0),
+t('p','يجوز أن يبدأ اسم المتغير برقم مثل 2price.',0),
+t('p','تتطلب الحلقة For...Next كتابة جملة i = i + 1 يدويا لتحديث العداد.',0),
+t('p','قد يؤدي حذف خطوة زيادة العداد إلى تحول الحلقة إلى حلقة لانهائية.',1),
+t('p','يستخدم شكل «المعين» في خريطة التدفق لاتخاذ القرارات والشروط.',1),
+t('p','في خريطة التدفق يستخدم متوازي الأضلاع لتمثيل عمليات المعالجة والحسابات.',0),
+m('d','البيانات الوصفية (Metadata) هي:',['البيانات المخزنة داخل الجداول','بيانات يتم تحليلها لاتخاذ القرار','بيانات عن البيانات','نسخة احتياطية'],2),
+m('d','الاختصار DBMS يشير إلى:',['نظام إدارة الموارد البشرية','نظام إدارة قواعد البيانات','نظام خدمة العميل','نظام الدفع الإلكتروني'],1),
+m('d','اللغة التي يفهمها الـ DBMS للتعامل معه هي:',['HTML','Java','Python','SQL'],3),
+m('d','الشرطان الأساسيان للمفتاح الرئيسي Primary Key هما:',['السماح بالفراغ والتكرار','عدم الفراغ وعدم التكرار','السماح بالفراغ وعدم التكرار','أن يكون نصا ويقبل التكرار'],1),
+m('d','المفتاح الأجنبي Foreign Key وظيفته:',['منع تكرار قيم العمود','تحديد نوع البيانات','الإشارة إلى المفتاح الرئيسي الموجود في جدول آخر','ترتيب النتائج'],2),
+m('d','العلاقة التي يرتبط فيها السجل الواحد في الجدول الرئيسي بعدة سجلات في الجدول الفرعي هي:',['واحد لمتعدد (1:M)','واحد لواحد (1:1)','متعدد لمتعدد (M:N)','لا توجد علاقة'],0),
+m('d','علاقة المتعدد لمتعدد (M:N) تنفذ عن طريق:',['حقول متعددة القيم في صف واحد','دمج الجدولين','جدول وسيط يضم مفتاحين أجنبيين يكونان معا مفتاحا رئيسيا مركبا','حذف المفتاح الرئيسي'],2),
+m('d','في علاقة 1:M بين البرنامج الأكاديمي والطلاب، يوضع المفتاح الأجنبي في:',['جدول الطلاب (جانب M)','جدول البرنامج (جانب 1)','الجدولين معا','جدول ثالث دائما'],0),
+m('d','قيد UNIQUE يمنع:',['ترك الحقل فارغا','إدخال النصوص','تكرار القيمة داخل العمود','تعديل القيمة'],2),
+m('d','قيد NOT NULL يمنع:',['تكرار القيمة','ترك الحقل فارغا','إدخال الأرقام','ربط الجداول'],1),
+m('d','في الشكل، ما نوع العلاقة بين جدول «القسم» وجدول «الموظف»؟',['واحد إلى واحد','واحد إلى متعدد','متعدد إلى متعدد','لا توجد علاقة'],1,'db'),
+m('d','في الشكل، إذا كان جدول القسم يضم الأكواد 10 و20 و30 فقط، أي سجل سيرفضه النظام في جدول الموظف؟ (Emp_id, E_name, Age, D_Id)',['(1، أحمد، 25، 10)','(3، خالد، 28، 40)','(4، سارة، 35، 30)','كلها مقبولة'],1,'db'),
+m('d','في مخطط ERD يمثل الكيان (الجدول) بشكل:',['بيضاوي','معين','مستطيل','خط متصل'],2),
+m('d','في مخطط ERD تمثل العلاقة بين جدولين بشكل:',['مستطيل','بيضاوي','معين','خط متقطع فقط'],2),
+m('d','تمثل الصفة المتعددة القيم (مثل رقم الهاتف للموظف) في ERD بشكل:',['بيضاوي عادي','بيضاوي بخط أسفل الاسم','بيضاوي رئيسي تتفرع منه أشكال','بيضاوي ذي إطار مزدوج'],3),
+m('d','عند التحويل للتصميم المنطقي، الصفة المركبة مثل «الاسم» تتحول إلى:',['عمود واحد يضم الاسم معا','جدول مستقل','عمودين منفصلين (الاسم الأول واسم العائلة)','مفتاح أجنبي'],2),
+m('d','الصفة المتعددة القيم في التصميم المنطقي تتحول إلى:',['عمود واحد مفصول بفاصلة','جدول مستقل يرتبط بجدول الكيان بمفتاح أجنبي','عدد ثابت من الأعمدة','لا تخزن'],1),
+m('d','الأمر المستخدم لإنشاء جدول جديد في SQL هو:',['MAKE TABLE','NEW TABLE','INSERT TABLE','CREATE TABLE'],3),
+m('d','أي الأوامر التالية يعد من أوامر معالجة البيانات DML؟',['CREATE','ALTER','INSERT','DROP'],2),
+m('d','لإضافة عمود جديد إلى جدول موجود نستخدم:',['ALTER TABLE ... ADD','INSERT COLUMN','UPDATE ... ADD','CREATE COLUMN'],0),
+m('d','الأمر DROP TABLE Customer يقوم بـ:',['حذف صفوف الجدول مع بقاء هيكله','حذف عمود واحد','تعديل اسم الجدول','حذف الجدول بالكامل'],3),
+m('d','لماذا ننشئ جدول Customer قبل جدول Orders؟',['الترتيب الأبجدي','لأن Orders يحتوي مفتاحا أجنبيا يشير إلى Customer فيجب أن يكون موجودا أولا','لأن Customer أصغر حجما','لا فرق'],1),
+m('d','يتحقق مستوى التطبيع الثاني 2NF عند تحقق 1NF مع:',['إزالة الاعتماد المتعدي','ذرية القيم','إزالة الاعتماد الجزئي','إضافة مفاتيح جديدة'],2),
+m('d','يتحقق مستوى التطبيع الثالث 3NF عند تحقق 2NF مع:',['إزالة الاعتماد الجزئي','إزالة الاعتماد المتعدي','حذف المفتاح الأساسي','ذرية القيم'],1),
+t('d','الحقل هو ناتج تقاطع العمود مع السجل.',1),
+t('d','جدول يضم 4 سجلات و5 أعمدة يبلغ عدد الحقول به 20 حقلا.',1),
+t('d','يعتمد النظام العلائقي على جدول شامل واحد لتخزين كل البيانات.',0),
+t('d','MySQL و Oracle من أمثلة قواعد البيانات المسطحة.',0),
+t('d','يتم وضع المفتاح الأجنبي FK داخل الجدول الرئيسي Parent.',0),
+t('d','قيد PRIMARY KEY يجمع بين قيدي Unique و Not Null.',1),
+t('d','نوع البيانات VARCHAR مخصص لتخزين الكسور المالية الدقيقة مثل سعر المنتج.',0),
+t('d','يمثل الكيان في مخطط ERD بشكل مستطيل.',1),
+t('d','تستخدم الأمر SELECT لتعديل البيانات داخل الجداول.',0),
+t('d','أوامر CREATE و ALTER و DROP تنتمي إلى لغة DDL.',1),
+t('d','تتحول الصفة المركبة إلى جدول مستقل.',0)
+];
+const $=s=>document.querySelector(s),app=$('#app'),lb=$('#lb');
+let sel={s:'p',m:'e',n:10,t:0},S={};
+const shuf=a=>{for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const mmss=x=>String(x/60|0).padStart(2,'0')+':'+String(x%60).padStart(2,'0');
+const ch=(g,v,l)=>`<button class="chip ${sel[g]==v?'on':''}" data-g="${g}" data-v="${v}">${l}</button>`;
+function home(){
+ clearInterval(S.tm);
+ app.innerHTML=`<h1>منصة الاختبارات AT</h1><p class="sub">تدرّب واختبر نفسك بمؤقت وتصحيح فوري</p>
+ <div class="card"><h3>المقرر</h3><div class="chips">${ch('s','p','تصميم البرامج')}${ch('s','d','قواعد البيانات')}</div></div>
+ <div class="card"><h3>الوضع</h3><div class="chips">${ch('m','e','📝 اختبار')}${ch('m','p','📘 تدريب (تصحيح فوري)')}</div></div>
+ <div class="card"><h3>المؤقت (اختياري)</h3><div class="chips">${ch('t',0,'بدون مؤقت')}${ch('t',1,'⏱ 30 دقيقة')}</div></div>
+ <div class="card"><h3>عدد الأسئلة</h3><div class="chips">${ch('n',10,'10')}${ch('n',20,'20')}${ch('n',40,'40')}${ch('n',0,'الكل')}</div></div>
+ <button class="btn go" data-a="start">ابدأ الآن 🚀</button><button class="btn" data-a="game" style="width:100%;margin-top:10px;padding:13px">🎮 استرح والعب شوية</button>`}
+function start(){
+ let p=shuf(Q.filter(q=>q.s==sel.s)).slice(0,sel.n||999);
+ S={m:sel.m,T:sel.t,sj:sel.s,i:0,A:[],L:p.map(q=>({...q,o:(q.t?q.o.map((x,i)=>({t:x,c:i==q.a})):shuf(q.o.map((x,i)=>({t:x,c:i==q.a}))))})),r:1800};
+ if(S.T)S.tm=setInterval(()=>{S.r--;const e=$('#tm');if(e){e.textContent=mmss(S.r);e.classList.toggle('low',S.r<60)}if(S.r<=0)finish()},1000);
+ render()}
+function render(){
+ const q=S.L[S.i],pk=S.A[S.i],lock=S.m=='p'&&pk!=null,last=S.i==S.L.length-1;
+ app.innerHTML=`<div class="bar"><i style="width:${(S.i+1)/S.L.length*100}%"></i></div>
+ <div class="top"><span>${S.i+1} / ${S.L.length}</span><button class="btn" data-a="end" style="padding:5px 12px;font-size:14px">${S.ce?'تأكيد الإنهاء؟':'إنهاء'}</button><span class="tag">${q.s=='p'?'تصميم البرامج':'قواعد البيانات'}</span>${S.T?`<span id="tm" class="tm ${S.r<60?'low':''}">${mmss(S.r)}</span>`:`<span>${S.m=='e'?'اختبار':'تدريب'}</span>`}</div>
+ <div class="card"><h2>${q.q}</h2>${q.g?`<div class="fig" data-a="zoom">${F[q.g]}</div>`:''}
+ <div class="opts">${q.o.map((o,k)=>`<button class="opt ${lock?(o.c?'ok':pk==k?'no':''):(pk==k?'sel':'')}" data-k="${k}">${o.t}</button>`).join('')}</div>
+ <div class="nav"><button class="btn sm" data-a="prev" ${S.i&&S.m=='e'?'':'style="visibility:hidden"'}>السابق</button>
+ <button class="btn sm" data-a="${last?'fin':'next'}">${last?'إنهاء ✔':'التالي'}</button></div></div>`}
+function finish(){
+ clearInterval(S.tm);
+ const ok=S.L.filter((q,i)=>S.A[i]!=null&&q.o[S.A[i]].c).length,n=S.L.length,p=Math.round(ok/n*100);
+ const bad=S.L.map((q,i)=>[q,i]).filter(([q,i])=>!(S.A[i]!=null&&q.o[S.A[i]].c));
+ app.innerHTML=`<h1>النتيجة</h1><div class="card sc"><div class="ring" style="--p:${p}"><span>${p}%</span></div>
+ <h3>${ok} من ${n} ${p>=85?'🔥 ممتاز!':p>=50?'👍 جيد، كمل تدريب':'💪 محتاج مراجعة'}</h3>
+ <div class="nav"><button class="btn sm" data-a="start">إعادة</button><button class="btn sm" data-a="game">🎮 استرح</button><button class="btn sm" data-a="home">الرئيسية</button></div></div>
+ ${bad.length?`<div class="card"><h3>مراجعة الأخطاء</h3>${bad.map(([q,i])=>`<div class="rv">${q.q}${q.g?`<div class="fig" data-a="zoom">${F[q.g]}</div>`:''}<small>✔ ${q.o.find(o=>o.c).t}</small>${S.A[i]!=null?`<span style="color:#f87171">✘ ${q.o[S.A[i]].t}</span>`:'<span style="color:#f87171">لم تُجب</span>'}</div>`).join('')}</div>`:''}`;
+ scrollTo(0,0)}
+document.addEventListener('click',e=>{
+ const c=e.target.closest('.chip');if(c){sel[c.dataset.g]='nt'.includes(c.dataset.g)?+c.dataset.v:c.dataset.v;return home()}
+ const o=e.target.closest('.opt');if(o){if(S.m=='p'&&S.A[S.i]!=null)return;S.A[S.i]=+o.dataset.k;return render()}
+ const a=e.target.closest('[data-a]');if(!a)return;
+ const k=a.dataset.a;
+ if(k=='zoom'){lb.innerHTML=a.innerHTML;lb.classList.add('on')}
+ else if(k=='start')start();else if(k=='home')home();else if(k=='fin')finish();
+ else if(k=='next'){S.i++;render()}else if(k=='prev'){S.i--;render()}
+ else if(k=='game')game();else if(k=='greplay')gstart();else if(k=='theme')th();
+ else if(k=='shx')share('جبت '+a.dataset.p+'% في اختبار '+(S.sj=='p'?'تصميم البرامج':'قواعد البيانات')+' 🏆 اتحداك تعدّيني!');
+ else if(k=='shg')share('جبت '+G.s+' نقطة في لعبة Gold Rush 🪙 اتحداك تعدّيني!');
+ else if(k=='lb')lbs(a.dataset.b);else if(k=='entry')entry();
+ else if(k=='nm'){const v=$('#nm').value.trim().slice(0,20);if(v){NM=v;try{localStorage.nm=v}catch(e){}home()}}
+ else if(k=='guest'){try{localStorage.gs=1}catch(e){}home()}
+ else if(k=='pubx'){const p=+a.dataset.p,n=+a.dataset.n;$('#pm').textContent=n<10?'لازم تحل 10 أسئلة على الأقل عشان تنشر':'جاري النشر...';if(n>=10)pub('exam_'+S.sj,p,{n}).then(r=>{const e=$('#pm');if(e)e.textContent=r})}
+ else if(k=='pubg'){$('#pm').textContent=G.over?'جاري النشر...':'خلّص الجولة الأول 🎮';if(G.over)pub('game',G.s,{}).then(r=>{const e=$('#pm');if(e)e.textContent=r})}
+ else if(k=='mydel'){const b=a.dataset.b;(DB&&UID?DB.doc(b+'/'+UID).delete():Promise.resolve()).catch(()=>{}).then(()=>lbs(b))}
+ else if(k=='end'){if(S.ce)finish();else{S.ce=1;render();setTimeout(()=>{if(S.ce&&$('.top')){S.ce=0;render()}},3000)}}});
+function th(){const l=document.documentElement.classList.toggle('lt');$('#th').textContent=l?'🌙':'☀️';try{localStorage.th=l?1:0}catch(e){}}
+let DB=null,UID=null,NM='';try{NM=localStorage.nm||''}catch(e){}
+(async()=>{try{DB=await claude.use('db');const u=await claude.use('user');UID=u?await u.id():null}catch(e){}})();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function share(t){
+ const f=t+'\n'+location.href,m=s=>{const e=$('#pm');if(e)e.textContent=s};
+ try{if(navigator.share){await navigator.share({text:f});return}}catch(e){if(e&&e.name=='AbortError')return}
+ try{await navigator.clipboard.writeText(f);m('اتنسخت ✅ الصقها في واتساب')}catch(e){m(f)}}
+async function pub(b,score,extra){
+ if(!DB||!UID)return 'لازم تفتح الصفحة وإنت مسجل دخول عشان تنشر';
+ if(!NM)return 'اكتب اسمك الأول (من لوحة الصدارة > غيّر اسمي)';
+ try{const r=DB.doc(b+'/'+UID),s=await r.get();if(s.exists&&s.data().score>=score)return 'نتيجتك الأفضل محفوظة بالفعل';await r.set({name:NM,score,...extra,ts:Date.now()});return 'تم نشر نتيجتك ✅'}catch(e){return 'تعذر النشر'}}
+function entry(){app.innerHTML=`<h1>أهلا بيك 👋</h1><p class="sub">اكتب اسمك عشان تنافس في لوحة الصدارة</p><div class="card"><input id="nm" maxlength="20" placeholder="اسمك" value="${esc(NM)}"><p class="sub" style="font-size:13px">نتيجتك مش بتتنشر غير لما إنت بنفسك تضغط «انشر نتيجتي»، وتقدر تمسحها في أي وقت.</p><button class="btn go" data-a="nm">ادخل 🚀</button><button class="btn" data-a="guest" style="width:100%;margin-top:10px">ادخل كزائر (بدون نشر)</button></div>`}
+async function lbs(b){
+ app.innerHTML=`<h1>🏆 لوحة الصدارة</h1><div class="card"><div class="chips">${[['game','🎮 اللعبة'],['exam_p','تصميم البرامج'],['exam_d','قواعد البيانات']].map(([k,l])=>`<button class="btn sm" data-a="lb" data-b="${k}" style="${b==k?'background:linear-gradient(120deg,var(--g),var(--r));color:#000':''}">${l}</button>`).join('')}</div></div><div class="card" id="lbl">جاري التحميل...</div><div class="nav"><button class="btn sm" data-a="home">رجوع</button><button class="btn sm" data-a="entry">غيّر اسمي</button><button class="btn sm" data-a="mydel" data-b="${b}">احذف نتيجتي</button></div>`;
+ if(!DB){$('#lbl').textContent='لوحة الصدارة محتاجة تفتح الصفحة وإنت مسجل دخول.';return}
+ try{const s=await DB.collection(b).orderBy('score','desc').limit(20).get(),e=$('#lbl');if(!e)return;
+  e.innerHTML=s.empty?'مفيش نتائج لسه، كن أول واحد! 🥇':s.docs.map((d,i)=>{const x=d.data();return `<div class="rv">${['🥇','🥈','🥉'][i]||i+1} ${esc(x.name)} — <b>${esc(x.score)}${b=='game'?'':'%'}</b></div>`}).join('')}catch(e){const l=$('#lbl');if(l)l.textContent='تعذر تحميل اللوحة'}}
+let G={},bestG=0;try{bestG=+localStorage.gb||0}catch(e){}
+function game(){
+ clearInterval(S.tm);
+ app.innerHTML=`<h1>🎮 Gold Rush</h1><p class="sub">حرّك السلة بإصبعك والتقط الذهب 🪙 وتجنّب القنابل 💣</p><div class="card" style="padding:8px"><canvas id="cv" width="360" height="480" style="width:100%;touch-action:none;border-radius:20px;display:block"></canvas></div><div class="nav"><button class="btn sm" data-a="home">رجوع</button><button class="btn sm" data-a="greplay">ابدأ من جديد</button></div>`;
+ const cv=$('#cv'),mv=e=>{const r=cv.getBoundingClientRect();G.x=Math.max(30,Math.min(330,(e.clientX-r.left)/r.width*360))};
+ cv.onpointermove=mv;cv.onpointerdown=e=>{mv(e);if(G.over)gstart()};
+ gstart()}
+function gstart(){
+ cancelAnimationFrame(G.raf);
+ G={x:180,s:0,l:3,it:[],t:0,over:0};
+ const cv=$('#cv'),x=cv.getContext('2d'),gr=x.createLinearGradient(0,0,0,480);gr.addColorStop(0,'#2a0a12');gr.addColorStop(1,'#0a0a0a');
+ const loop=()=>{
+  if(!$('#cv'))return;
+  G.t++;
+  if(G.t%Math.max(16,42-G.s)==0)G.it.push({x:25+Math.random()*310,y:-20,b:Math.random()<.25+Math.min(.2,G.s/150)});
+  x.fillStyle=gr;x.fillRect(0,0,360,480);
+  x.textAlign='center';x.font='30px serif';
+  const v=2.4+G.s/20;
+  for(const o of G.it){o.y+=v;x.fillText(o.b?'💣':'🪙',o.x,o.y);
+   if(o.y>430&&o.y<470&&Math.abs(o.x-G.x)<40){o.d=1;if(o.b)G.l--;else G.s++}else if(o.y>500)o.d=1}
+  G.it=G.it.filter(o=>!o.d);
+  x.font='44px serif';x.fillText('🧺',G.x,470);
+  x.font='bold 18px sans-serif';x.fillStyle='#f5c542';x.direction='rtl';x.textAlign='right';x.fillText('النقاط: '+G.s,350,28);x.textAlign='left';x.fillText('❤️'.repeat(Math.max(G.l,0)),10,28);
+  if(G.l<=0){G.over=1;if(G.s>bestG){bestG=G.s;try{localStorage.gb=bestG}catch(e){}}
+   x.fillStyle='rgba(0,0,0,.65)';x.fillRect(0,0,360,480);x.fillStyle='#f5c542';x.textAlign='center';x.font='bold 30px sans-serif';x.fillText('انتهت اللعبة',180,210);x.font='20px sans-serif';x.fillText('نتيجتك '+G.s+' | الأفضل '+bestG,180,250);x.fillText('المس الشاشة للعب مرة أخرى',180,290);return}
+  G.raf=requestAnimationFrame(loop)};
+ loop()}
+lb.onclick=()=>lb.classList.remove('on');
+try{if(localStorage.th==1)th()}catch(e){}
+let gs=0;try{gs=+localStorage.gs}catch(e){}
+home();
+</script>
+</body>
+</html>
