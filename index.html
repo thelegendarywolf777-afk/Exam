@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <title>AT | منصة الاختبارات والتدريب</title>
+<meta name="theme-color" content="#050508">
 <meta name="claude:search" content="موقع اختبارات وتدريب تفاعلي لمقرري تصميم برامج الحاسب الآلي وقواعد البيانات. يوجد وضع اختبار بمؤقت ووضع تدريب بتصحيح فوري وصور قابلة للتكبير. التصميم أسود وذهبي وأحمر بحركة وعلامة مائية AT متحركة.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{--g:#f5c542;--g2:#d4af37;--r:#e11d48;--bg:#050505;--c:#111;--t:#f4f1ea;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--t);font-family:Tahoma,"Segoe UI",Arial,sans-serif;min-height:100%}
-.bg{position:fixed;inset:-30%;z-index:0;pointer-events:none;will-change:transform;background:radial-gradient(circle at 20% 30%,rgba(245,197,66,.15),transparent 35%),radial-gradient(circle at 80% 25%,rgba(225,29,72,.17),transparent 35%),radial-gradient(circle at 50% 85%,rgba(212,175,55,.1),transparent 40%);animation:bg 18s ease-in-out infinite alternate}
+.bg{position:fixed;inset:-30%;z-index:0;pointer-events:none;background:radial-gradient(circle at 20% 30%,rgba(245,197,66,.15),transparent 35%),radial-gradient(circle at 80% 25%,rgba(225,29,72,.17),transparent 35%),radial-gradient(circle at 50% 85%,rgba(212,175,55,.1),transparent 40%)}
 @keyframes bg{to{transform:translate3d(6%,4%,0) rotate(12deg) scale(1.15)}}
-.wm{position:fixed;inset:0;display:grid;place-items:center;z-index:1;pointer-events:none;font-weight:900;font-size:min(55vw,48vh);letter-spacing:.06em;font:italic 900 min(50vw,44vh) "Trebuchet MS","Segoe UI",sans-serif;opacity:.05;will-change:transform}
-.wm b{background:linear-gradient(110deg,var(--g),var(--r),var(--g2),var(--r),var(--g));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite,fl 9s ease-in-out infinite alternate;display:block}
+.wm{position:fixed;inset:0;display:grid;place-items:center;z-index:1;pointer-events:none;font-weight:900;font-size:min(55vw,48vh);letter-spacing:.06em;font:italic 900 min(50vw,44vh) "Trebuchet MS","Segoe UI",sans-serif;opacity:.05;transform:rotate(-6deg)}
+.wm b{background:linear-gradient(110deg,var(--g),var(--r),var(--g2),var(--r),var(--g));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;display:block}
 @keyframes sh{to{background-position:-300% 0}}
 @keyframes fl{from{transform:translate3d(-6%,-4%,0) rotate(-6deg) scale(.95)}to{transform:translate3d(6%,4%,0) rotate(6deg) scale(1.08)}}
 .badge{position:fixed;left:14px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:5;pointer-events:none;font:italic 800 32px "Trebuchet MS","Segoe UI",sans-serif;letter-spacing:.14em;background:linear-gradient(110deg,var(--g),#fff2b0,var(--r),var(--g));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 8px rgba(245,197,66,.55));animation:sh 4s linear infinite,pl2 2.8s ease-in-out infinite}
@@ -23,11 +23,11 @@ html,body{margin:0;background:var(--bg);color:var(--t);font-family:Tahoma,"Segoe
 main{position:relative;z-index:2;max-width:720px;margin:0 auto;padding:16px 14px 70px}
 h1{text-align:center;margin:10px 0 4px;font-size:clamp(26px,7vw,40px);background:linear-gradient(100deg,var(--g),var(--r),var(--g),var(--r));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 7s linear infinite}
 .sub{text-align:center;color:#bbb;margin:0 0 18px}
-.card{position:relative;background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.025));-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border-radius:26px;padding:16px;margin:12px 0;border:1px solid rgba(255,255,255,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.05),0 12px 32px rgba(0,0,0,.55);isolation:isolate}
+.card{position:relative;background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.025));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:26px;padding:16px;margin:12px 0;border:1px solid rgba(255,255,255,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.05),0 12px 32px rgba(0,0,0,.55);isolation:isolate}
 .card::before{content:"";position:absolute;inset:0;border-radius:26px;pointer-events:none;z-index:-1;background:radial-gradient(120% 55% at 0% 0%,rgba(255,255,255,.16),transparent 55%)}
 h3{margin:0 0 10px;color:var(--g)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip,.btn,.opt{font:inherit;color:var(--t);cursor:pointer;border:1px solid rgba(255,255,255,.17);background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 12px rgba(0,0,0,.35);border-radius:18px;padding:10px 14px;transition:transform .15s,background .2s,border-color .2s}
+.chip,.btn,.opt{font:inherit;color:var(--t);cursor:pointer;border:1px solid rgba(255,255,255,.17);background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.04));box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 12px rgba(0,0,0,.35);border-radius:18px;padding:10px 14px;transition:transform .15s,background .2s,border-color .2s}
 .chip:active,.btn:active,.opt:active{transform:scale(.97)}
 .chip.on{background:linear-gradient(120deg,var(--g),var(--r));color:#000;font-weight:700;border-color:transparent}
 .btn.go{width:100%;padding:15px;font-size:18px;font-weight:800;color:#000;border:0;background:linear-gradient(110deg,var(--g),var(--r),var(--g2));background-size:250% 100%;animation:sh 5s linear infinite}
@@ -86,11 +86,9 @@ input{font:inherit;color:var(--t);width:100%;padding:12px 14px;border-radius:16p
 @keyframes jl{0%{transform:scale(1.06)}28%{transform:scale(.955,1.05)}52%{transform:scale(1.03,.975)}76%{transform:scale(.993,1.01)}100%{transform:scale(1)}}
 .jelly{animation:jl .7s cubic-bezier(.3,1.2,.5,1)}
 @keyframes rise{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
-#app>*{animation:rise .6s cubic-bezier(.2,1.15,.4,1) both}
-#app>:nth-child(2){animation-delay:.05s}#app>:nth-child(3){animation-delay:.1s}#app>:nth-child(4){animation-delay:.15s}#app>:nth-child(5){animation-delay:.2s}
 
 @property --p{syntax:'<number>';inherits:false;initial-value:0}
-.btn,.chip,.opt{position:relative;overflow:hidden;touch-action:manipulation;will-change:transform;transition:transform .55s cubic-bezier(.34,1.7,.5,1),box-shadow .4s,background .35s,border-color .35s!important}
+.btn,.chip,.opt{position:relative;overflow:hidden;touch-action:manipulation;transition:transform .55s cubic-bezier(.34,1.7,.5,1),box-shadow .4s,background .35s,border-color .35s!important}
 .btn::after,.chip::after,.opt::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .7s ease;background:radial-gradient(circle 100px at var(--x,50%) var(--y,50%),rgba(255,255,255,.5),rgba(255,255,255,.12) 55%,transparent 78%)}
 .pr::after{opacity:1;transition:opacity .1s}
 .chip:active,.btn:active,.opt:active{transform:scale(.93,.91)}
@@ -117,7 +115,7 @@ input{font:inherit;color:var(--t);width:100%;padding:12px 14px;border-radius:16p
 h3{color:#a1a1a6}
 .tm{color:#ffd60a}.tm.low{color:#ff453a}
 .ring{background:conic-gradient(#0a84ff calc(var(--p)*1%),rgba(255,255,255,.1) 0)}
-.badge{left:0;right:0;bottom:auto;top:calc(10px + env(safe-area-inset-top,0px));background:none;filter:drop-shadow(0 0 8px rgba(255,179,64,.5));animation:flt 5s ease-in-out 3.2s infinite}
+.badge{position:absolute;left:0;right:0;bottom:auto;top:calc(10px + env(safe-area-inset-top,0px));background:none;filter:drop-shadow(0 0 8px rgba(255,179,64,.5));animation:none}
 .badge svg{display:block;width:150px;height:auto;margin:0 auto;overflow:visible}
 .badge path{fill:none;stroke:url(#gg);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.2s cubic-bezier(.5,.1,.3,1) forwards}
 .badge path:nth-of-type(2){animation-delay:.7s;animation-duration:.6s}.badge path:nth-of-type(3){animation-delay:1.2s;animation-duration:.8s}.badge path:nth-of-type(4){animation-delay:1.9s;animation-duration:.9s}.badge path:nth-of-type(5){animation-delay:2.6s;animation-duration:.8s;stroke-width:2}
@@ -131,7 +129,10 @@ main{padding-top:82px}
 .lt .opt.sel{background:rgba(10,132,255,.18)}.lt .opt.ok{background:rgba(48,209,88,.25)}.lt .opt.no{background:rgba(255,69,58,.22)}
 .lt h3{color:#6e6e73}.lt .tm{color:#c77c00}.lt .tag{background:rgba(0,0,0,.06);color:#0a84ff}
 .lt .ring{background:conic-gradient(#0a84ff calc(var(--p)*1%),rgba(0,0,0,.1) 0)}.lt .ring span{background:#f2f2f7}
-.lt .badge{filter:drop-shadow(0 0 6px rgba(255,159,10,.35))}
+.lt .badge{filter:drop-shadow(0 1px 3px rgba(0,0,0,.18))}
+.lt .badge stop:nth-child(1){stop-color:#1c1c1e}.lt .badge stop:nth-child(2){stop-color:#2a2a44}.lt .badge stop:nth-child(3){stop-color:#3b3b8f}
+button:focus-visible,input:focus-visible{outline:2px solid #0a84ff;outline-offset:2px}
+.lt .wm{opacity:.07}.lt .wm b{background:#1c1c1e;-webkit-background-clip:text;background-clip:text}
 </style>
 </head>
 <body>
@@ -231,7 +232,7 @@ function home(){
  <div class="card"><h3>الوضع</h3><div class="chips">${ch('m','e','📝 اختبار')}${ch('m','p','📘 تدريب (تصحيح فوري)')}</div></div>
  <div class="card"><h3>المؤقت (اختياري)</h3><div class="chips">${ch('t',0,'بدون مؤقت')}${ch('t',1,'⏱ 30 دقيقة')}</div></div>
  <div class="card"><h3>عدد الأسئلة</h3><div class="chips">${ch('n',10,'10')}${ch('n',20,'20')}${ch('n',40,'40')}${ch('n',0,'الكل')}</div></div>
- <button class="btn go" data-a="start">ابدأ الآن 🚀</button><button class="btn" data-a="game" style="width:100%;margin-top:10px;padding:13px">🎮 استرح والعب شوية</button>`}
+ <button class="btn go" data-a="start">ابدأ الآن 🚀</button><button class="btn" data-a="game" style="width:100%;margin-top:10px;padding:13px">🎮 استرح والعب شوية${bestG?` · 🏆 ${bestG}`:''}</button>`}
 function start(){
  let p=shuf(Q.filter(q=>q.s==sel.s)).slice(0,sel.n||999);
  S={m:sel.m,T:sel.t,sj:sel.s,i:0,A:[],L:p.map(q=>({...q,o:(q.t?q.o.map((x,i)=>({t:x,c:i==q.a})):shuf(q.o.map((x,i)=>({t:x,c:i==q.a}))))})),r:1800};
@@ -248,15 +249,15 @@ function render(){
 function finish(){
  clearInterval(S.tm);
  const ok=S.L.filter((q,i)=>S.A[i]!=null&&q.o[S.A[i]].c).length,n=S.L.length,p=Math.round(ok/n*100);
- const bad=S.L.map((q,i)=>[q,i]).filter(([q,i])=>!(S.A[i]!=null&&q.o[S.A[i]].c));
+  const bad=S.L.map((q,i)=>[q,i]).filter(([q,i])=>!(S.A[i]!=null&&q.o[S.A[i]].c));
  app.innerHTML=`<h1>النتيجة</h1><div class="card sc"><div class="ring" style="--p:${p}"><span>${p}%</span></div>
  <h3>${ok} من ${n} ${p>=85?'🔥 ممتاز!':p>=50?'👍 جيد، كمل تدريب':'💪 محتاج مراجعة'}</h3>
- <div class="nav"><button class="btn sm" data-a="start">إعادة</button><button class="btn sm" data-a="game">🎮 استرح</button><button class="btn sm" data-a="home">الرئيسية</button></div></div>
+ <div class="nav"><button class="btn sm" data-a="start">إعادة</button><button class="btn sm" data-a="game">🎮 استرح</button><button class="btn sm" data-a="home">الرئيسية</button></div><div class="nav" style="margin-top:8px"><button class="btn sm" data-a="shx" data-p="${p}">📤 شارك</button></div><p class="sub" id="pm" style="margin:10px 0 0;font-size:13px"></p></div>
  ${bad.length?`<div class="card"><h3>مراجعة الأخطاء</h3>${bad.map(([q,i])=>`<div class="rv">${q.q}${q.g?`<div class="fig" data-a="zoom">${F[q.g]}</div>`:''}<small>✔ ${q.o.find(o=>o.c).t}</small>${S.A[i]!=null?`<span style="color:#f87171">✘ ${q.o[S.A[i]].t}</span>`:'<span style="color:#f87171">لم تُجب</span>'}</div>`).join('')}</div>`:''}`;
  scrollTo(0,0)}
 document.addEventListener('click',e=>{
  const c=e.target.closest('.chip');if(c){const g=c.dataset.g;sel[g]='nt'.includes(g)?+c.dataset.v:c.dataset.v;const bx=c.parentNode;bx.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x==c));mv(bx,1);return}
- const o=e.target.closest('.opt');if(o){if(S.m=='p'&&S.A[S.i]!=null)return;S.A[S.i]=+o.dataset.k;return paint()}
+ const o=e.target.closest('.opt');if(o){if(S.m=='p'&&S.A[S.i]!=null)return;S.A[S.i]=+o.dataset.k;try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}return paint()}
  const a=e.target.closest('[data-a]');if(!a)return;
  const k=a.dataset.a;
  if(k=='zoom'){lb.innerHTML=a.innerHTML;lb.classList.add('on')}
@@ -265,31 +266,13 @@ document.addEventListener('click',e=>{
  else if(k=='game')game();else if(k=='greplay')gstart();else if(k=='theme')th();
  else if(k=='shx')share('جبت '+a.dataset.p+'% في اختبار '+(S.sj=='p'?'تصميم البرامج':'قواعد البيانات')+' 🏆 اتحداك تعدّيني!');
  else if(k=='shg')share('جبت '+G.s+' نقطة في لعبة Gold Rush 🪙 اتحداك تعدّيني!');
- else if(k=='lb')lbs(a.dataset.b);else if(k=='entry')entry();
- else if(k=='nm'){const v=$('#nm').value.trim().slice(0,20);if(v){NM=v;try{localStorage.nm=v}catch(e){}home()}}
- else if(k=='guest'){try{localStorage.gs=1}catch(e){}home()}
- else if(k=='pubx'){const p=+a.dataset.p,n=+a.dataset.n;$('#pm').textContent=n<10?'لازم تحل 10 أسئلة على الأقل عشان تنشر':'جاري النشر...';if(n>=10)pub('exam_'+S.sj,p,{n}).then(r=>{const e=$('#pm');if(e)e.textContent=r})}
- else if(k=='pubg'){$('#pm').textContent=G.over?'جاري النشر...':'خلّص الجولة الأول 🎮';if(G.over)pub('game',G.s,{}).then(r=>{const e=$('#pm');if(e)e.textContent=r})}
- else if(k=='mydel'){const b=a.dataset.b;(DB&&UID?DB.doc(b+'/'+UID).delete():Promise.resolve()).catch(()=>{}).then(()=>lbs(b))}
  else if(k=='end'){if(S.ce)finish();else{S.ce=1;a.textContent='تأكيد الإنهاء؟';setTimeout(()=>{if(S.ce&&a.isConnected){S.ce=0;a.textContent='إنهاء'}},3000)}}});
 function th(){const l=document.documentElement.classList.toggle('lt');$('#th').textContent=l?'🌙':'☀️';try{localStorage.th=l?1:0}catch(e){}}
-let DB=null,UID=null,NM='';try{NM=localStorage.nm||''}catch(e){}
-(async()=>{try{DB=await claude.use('db');const u=await claude.use('user');UID=u?await u.id():null}catch(e){}})();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function share(t){
  const f=t+'\n'+location.href,m=s=>{const e=$('#pm');if(e)e.textContent=s};
  try{if(navigator.share){await navigator.share({text:f});return}}catch(e){if(e&&e.name=='AbortError')return}
  try{await navigator.clipboard.writeText(f);m('اتنسخت ✅ الصقها في واتساب')}catch(e){m(f)}}
-async function pub(b,score,extra){
- if(!DB||!UID)return 'لازم تفتح الصفحة وإنت مسجل دخول عشان تنشر';
- if(!NM)return 'اكتب اسمك الأول (من لوحة الصدارة > غيّر اسمي)';
- try{const r=DB.doc(b+'/'+UID),s=await r.get();if(s.exists&&s.data().score>=score)return 'نتيجتك الأفضل محفوظة بالفعل';await r.set({name:NM,score,...extra,ts:Date.now()});return 'تم نشر نتيجتك ✅'}catch(e){return 'تعذر النشر'}}
-function entry(){app.innerHTML=`<h1>أهلا بيك 👋</h1><p class="sub">اكتب اسمك عشان تنافس في لوحة الصدارة</p><div class="card"><input id="nm" maxlength="20" placeholder="اسمك" value="${esc(NM)}"><p class="sub" style="font-size:13px">نتيجتك مش بتتنشر غير لما إنت بنفسك تضغط «انشر نتيجتي»، وتقدر تمسحها في أي وقت.</p><button class="btn go" data-a="nm">ادخل 🚀</button><button class="btn" data-a="guest" style="width:100%;margin-top:10px">ادخل كزائر (بدون نشر)</button></div>`}
-async function lbs(b){
- app.innerHTML=`<h1>🏆 لوحة الصدارة</h1><div class="card"><div class="chips">${[['game','🎮 اللعبة'],['exam_p','تصميم البرامج'],['exam_d','قواعد البيانات']].map(([k,l])=>`<button class="btn sm" data-a="lb" data-b="${k}" style="${b==k?'background:linear-gradient(120deg,var(--g),var(--r));color:#000':''}">${l}</button>`).join('')}</div></div><div class="card" id="lbl">جاري التحميل...</div><div class="nav"><button class="btn sm" data-a="home">رجوع</button><button class="btn sm" data-a="entry">غيّر اسمي</button><button class="btn sm" data-a="mydel" data-b="${b}">احذف نتيجتي</button></div>`;
- if(!DB){$('#lbl').textContent='لوحة الصدارة محتاجة تفتح الصفحة وإنت مسجل دخول.';return}
- try{const s=await DB.collection(b).orderBy('score','desc').limit(20).get(),e=$('#lbl');if(!e)return;
-  e.innerHTML=s.empty?'مفيش نتائج لسه، كن أول واحد! 🥇':s.docs.map((d,i)=>{const x=d.data();return `<div class="rv">${['🥇','🥈','🥉'][i]||i+1} ${esc(x.name)} — <b>${esc(x.score)}${b=='game'?'':'%'}</b></div>`}).join('')}catch(e){const l=$('#lbl');if(l)l.textContent='تعذر تحميل اللوحة'}}
 function mv(c,an){const p=c.querySelector('.pill'),a=c.querySelector('.chip.on');if(!p||!a)return;p.style.transition=an?'':'none';p.style.width=a.offsetWidth+'px';p.style.height=a.offsetHeight+'px';p.style.transform='translate('+a.offsetLeft+'px,'+a.offsetTop+'px)'}
 function pills(){document.querySelectorAll('.chips').forEach(c=>{if(!c.querySelector('.pill')){const p=document.createElement('i');p.className='pill';c.prepend(p)}mv(c,0)})}
 const _home=home;home=function(){_home();pills()};
@@ -303,7 +286,7 @@ document.addEventListener('animationend',e=>{if(e.target.classList)e.target.clas
 let G={},bestG=0;try{bestG=+localStorage.gb||0}catch(e){}
 function game(){
  clearInterval(S.tm);
- app.innerHTML=`<h1>🎮 Gold Rush</h1><p class="sub">حرّك السلة بإصبعك والتقط الذهب 🪙 وتجنّب القنابل 💣</p><div class="card" style="padding:8px"><canvas id="cv" width="360" height="480" style="width:100%;touch-action:none;border-radius:20px;display:block"></canvas></div><div class="nav"><button class="btn sm" data-a="home">رجوع</button><button class="btn sm" data-a="greplay">ابدأ من جديد</button></div>`;
+ app.innerHTML=`<h1>🎮 Gold Rush</h1><p class="sub">حرّك السلة بإصبعك والتقط الذهب 🪙 وتجنّب القنابل 💣</p><p class="sub" style="margin-top:-8px">🏆 أعلى نتيجة: ${bestG}</p><div class="card" style="padding:8px"><canvas id="cv" width="360" height="480" style="width:100%;touch-action:none;border-radius:20px;display:block"></canvas></div><div class="nav"><button class="btn sm" data-a="home">رجوع</button><button class="btn sm" data-a="greplay">ابدأ من جديد</button></div><div class="nav" style="margin-top:8px"><button class="btn sm" data-a="shg">📤 شارك</button></div><p class="sub" id="pm" style="margin:10px 0 0;font-size:13px"></p>`;
  const cv=$('#cv'),mv=e=>{const r=cv.getBoundingClientRect();G.x=Math.max(30,Math.min(330,(e.clientX-r.left)/r.width*360))};
  cv.onpointermove=mv;cv.onpointerdown=e=>{mv(e);if(G.over)gstart()};
  gstart()}
@@ -327,8 +310,8 @@ function gstart(){
    x.fillStyle='rgba(0,0,0,.65)';x.fillRect(0,0,360,480);x.fillStyle='#f5c542';x.textAlign='center';x.font='bold 30px sans-serif';x.fillText('انتهت اللعبة',180,210);x.font='20px sans-serif';x.fillText('نتيجتك '+G.s+' | الأفضل '+bestG,180,250);x.fillText('المس الشاشة للعب مرة أخرى',180,290);return}
   G.raf=requestAnimationFrame(loop)};
  loop()}
-const fx=()=>{app.classList.remove('in');void app.offsetWidth;app.classList.add('in');clearTimeout(fx.t);fx.t=setTimeout(()=>app.classList.remove('in'),950)};
-['home','finish','game','lbs','entry'].forEach(n=>{const f=window[n];window[n]=function(){const r=f.apply(this,arguments);fx();return r}});
+const fx=()=>{scrollTo(0,0);app.classList.remove('in');void app.offsetWidth;app.classList.add('in');clearTimeout(fx.t);fx.t=setTimeout(()=>app.classList.remove('in'),950)};
+['home','finish','game'].forEach(n=>{const f=window[n];window[n]=function(){const r=f.apply(this,arguments);fx();return r}});
 let lS,lI;const rd=window.render;window.render=function(){if(lS!==S||lI!==S.i)fx();lS=S;lI=S.i;return rd.apply(this,arguments)};
 let pT=null;const pmv=e=>{if(!pT)return;const r=pT.getBoundingClientRect();pT.style.setProperty('--x',(e.clientX-r.left)+'px');pT.style.setProperty('--y',(e.clientY-r.top)+'px')};
 document.addEventListener('pointerdown',e=>{const t=e.target.closest('.btn,.chip,.opt');if(!t)return;pT=t;pmv(e);t.classList.add('pr')},{passive:true});
@@ -336,7 +319,6 @@ document.addEventListener('pointermove',pmv,{passive:true});
 ['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,()=>{if(pT){pT.classList.remove('pr');pT=null}},{passive:true}));
 lb.onclick=()=>lb.classList.remove('on');
 try{if(localStorage.th==1)th()}catch(e){}
-let gs=0;try{gs=+localStorage.gs}catch(e){}
 home();
 </script>
 </body>
