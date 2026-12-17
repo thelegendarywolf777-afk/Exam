@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>AT | منصة الاختبارات والتدريب</title>
+<title>منصة الاختبارات والتدريب</title>
 <meta name="theme-color" content="#050508">
 <meta name="claude:search" content="موقع اختبارات وتدريب تفاعلي لمقرري تصميم برامج الحاسب الآلي وقواعد البيانات. يوجد وضع اختبار بمؤقت ووضع تدريب بتصحيح فوري وصور قابلة للتكبير. التصميم أسود وذهبي وأحمر بحركة وعلامة مائية AT متحركة.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -616,23 +616,39 @@ d|الجدول الذي تحتوي خلاياه على قيم متعددة مف�
 d|لكي يوجد اعتماد جزئي يجب أن يكون المفتاح الأساسي مركبا (مكونا من أكثر من عمود).|T
 `;
 const Q=RAW.trim().split('\n').map(l=>{const a=l.split('|'),s=a[0];if(a[2]=='T'||a[2]=='F'){const x=t(s,QE(a[1]),a[2]=='T');if(a[3])x.g=a[3];return x}return m(s,QE(a[1]),a.slice(4).map(QE),+a[2]-1,a[3]||undefined)});
-let sel={s:'p',m:'e',n:0,t:0},S={};
+let sel={s:'p',m:'e',n:0,t:0,pt:'all'},S={};
 const shuf=a=>{for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const mmss=x=>String(x/60|0).padStart(2,'0')+':'+String(x%60).padStart(2,'0');
 const ch=(g,v,l)=>`<button class="chip ${sel[g]==v?'on':''}" data-g="${g}" data-v="${v}">${l}</button>`;
+const SK='qsave',PK='qprog';
+const gp=()=>{try{return JSON.parse(localStorage[PK])||{}}catch(e){return{}}};
+function recordP(s,pt,p){try{if(!S.A.some(x=>x!=null))return;const d=gp(),k=s+':'+pt,o=d[k]||{b:0,n:0};d[k]={b:Math.max(o.b,p),l:p,n:o.n+1};localStorage[PK]=JSON.stringify(d)}catch(e){}}
+function save(){try{if(!S||!S.L||S.fin)return;localStorage[SK]=JSON.stringify({sj:S.sj,pt:S.pt,m:S.m,T:S.T,r:S.r,i:S.i,A:S.A,L:S.L.map(q=>({s:q.s,q:q.q,o:q.o,a:q.a,g:q.g,t:q.t}))})}catch(e){}}
+const ld=()=>{try{const d=JSON.parse(localStorage[SK]);return d&&d.L&&d.L.length?d:null}catch(e){return null}};
+const clearSave=()=>{try{localStorage.removeItem(SK)}catch(e){}};
+const two=(a,t,f)=>{if(a._c){f();return}a._c=1;const o=a.textContent;a.textContent=t;setTimeout(()=>{a._c=0;if(a.isConnected)a.textContent=o},3000)};
+function runTm(){if(S.T)S.tm=setInterval(()=>{S.r--;const e=$('#tm');if(e){e.textContent=mmss(S.r);e.classList.toggle('low',S.r<60)}if(S.r<=0)finish()},1000)}
+function resume(){const d=ld();if(!d)return home();clearInterval(S.tm);sel.s=d.sj;sel.pt=d.pt;sel.m=d.m;sel.t=d.T;S={m:d.m,T:d.T,sj:d.sj,pt:d.pt,i:d.i,A:d.A||[],L:d.L,r:d.r};runTm();render()}
+function resHTML(){const d=ld();if(!d)return'';const n=d.L.length,ans=(d.A||[]).filter(x=>x!=null).length;return`<div class="card"><h3>📌 اختبار لم يكتمل</h3><p class="sub" style="margin:0 0 12px">${d.sj=='p'?'تصميم البرامج':'قواعد البيانات'}${d.pt!=='all'&&d.pt!=null?' · الجزء '+(+d.pt+1):''} · السؤال ${Math.min(d.i+1,n)} من ${n} · أجبت على ${ans}</p><button class="btn go" data-a="resume">كمّل من حيث وقفت 🚀</button><button class="btn sm" data-a="discard" style="width:100%;margin-top:8px">بدء من جديد (مسح المحفوظ)</button></div>`}
+const progBtn=()=>Object.keys(gp()).length?'<button class="btn sm" data-a="clrp" style="display:block;margin:16px auto 0;font-size:13px;opacity:.75">مسح نتائج الأجزاء المحفوظة</button>':'';
+addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+const PSZ=40,qOf=s=>Q.filter(q=>q.s==s),partN=s=>Math.max(1,Math.ceil(qOf(s).length/PSZ));
+const partRange=(s,pt)=>{if(pt==='all'||pt==null)return null;const n=qOf(s).length,k=partN(s),i=+pt;return[Math.floor(i*n/k),Math.floor((i+1)*n/k)]};
+const ptHTML=()=>{const n=qOf(sel.s).length,k=partN(sel.s);const pg=gp(),bs=k=>pg[sel.s+':'+k]?' ✓ '+pg[sel.s+':'+k].b+'%':'';let h=ch('pt','all','الكل ('+n+')'+bs('all'));for(let i=0;i<k;i++){const r=partRange(sel.s,i);h+=ch('pt',i,'الجزء '+(i+1)+' ('+(r[1]-r[0])+')'+bs(i))}return '<h3>الجزء</h3><div class="chips">'+h+'</div>'};
 function home(){
  clearInterval(S.tm);
- app.innerHTML=`<h1>منصة الاختبارات AT</h1><p class="sub">تدرّب واختبر نفسك بمؤقت وتصحيح فوري</p>
+ app.innerHTML=`<h1>منصة الاختبارات</h1><p class="sub">تدرّب واختبر نفسك بمؤقت وتصحيح فوري</p>${resHTML()}
  <div class="card"><h3>المقرر</h3><div class="chips">${ch('s','p','تصميم البرامج')}${ch('s','d','قواعد البيانات')}</div></div>
+  <div class="card" id="ptc">${ptHTML()}</div>
  <div class="card"><h3>الوضع</h3><div class="chips">${ch('m','e','📝 اختبار')}${ch('m','p','📘 تدريب (تصحيح فوري)')}</div></div>
  <div class="card"><h3>المؤقت (اختياري)</h3><div class="chips">${ch('t',0,'بدون مؤقت')}${ch('t',30,'⏱ 30 دقيقة')}${ch('t',60,'⏱ ساعة')}${ch('t',120,'⏱ ساعتين')}</div></div>
-  <button class="btn go" data-a="start">ابدأ الآن 🚀</button><button class="btn" data-a="mil" style="width:100%;margin-top:10px;padding:13px">💰 من سيربح المليون؟</button><button class="btn" data-a="game" style="width:100%;margin-top:10px;padding:13px">🎮 استرح والعب شوية${bestG?` · 🏆 ${bestG}`:''}</button>`}
+  <button class="btn go" data-a="start">ابدأ الآن 🚀</button><button class="btn" data-a="mil" style="width:100%;margin-top:10px;padding:13px">💰 من سيربح المليون؟</button><button class="btn" data-a="game" style="width:100%;margin-top:10px;padding:13px">🎮 استرح والعب شوية${bestG?` · 🏆 ${bestG}`:''}</button>${progBtn()}`}
 function start(){
- let p=shuf(Q.filter(q=>q.s==sel.s)).slice(0,sel.n||999);
- S={m:sel.m,T:sel.t,sj:sel.s,i:0,A:[],L:p.map(q=>({...q,o:(q.t||q.o.some(x=>/كل ما سبق|لا شيء مما سبق|أ و ب/.test(x))?q.o.map((x,i)=>({t:x,c:i==q.a})):shuf(q.o.map((x,i)=>({t:x,c:i==q.a}))))})),r:sel.t*60};
- if(S.T)S.tm=setInterval(()=>{S.r--;const e=$('#tm');if(e){e.textContent=mmss(S.r);e.classList.toggle('low',S.r<60)}if(S.r<=0)finish()},1000);
+ const pr=partRange(sel.s,sel.pt),pool=qOf(sel.s);let p=shuf(pr?pool.slice(pr[0],pr[1]):pool).slice(0,sel.n||999);
+ S={m:sel.m,T:sel.t,sj:sel.s,pt:sel.pt,i:0,A:[],L:p.map(q=>({...q,o:(q.t||q.o.some(x=>/كل ما سبق|لا شيء مما سبق|أ و ب/.test(x))?q.o.map((x,i)=>({t:x,c:i==q.a})):shuf(q.o.map((x,i)=>({t:x,c:i==q.a}))))})),r:sel.t*60};
+ runTm();
  render()}
-function render(){
+function render(){save();
  const q=S.L[S.i],pk=S.A[S.i],lock=S.m=='p'&&pk!=null,last=S.i==S.L.length-1;
  app.innerHTML=`<div class="bar"><i style="width:${(S.i+1)/S.L.length*100}%"></i></div>
  <div class="top"><span>${S.i+1} / ${S.L.length}</span><button class="btn" data-a="end" style="padding:5px 12px;font-size:14px">${S.ce?'تأكيد الإنهاء؟':'إنهاء'}</button><span class="tag">${q.s=='p'?'تصميم البرامج':'قواعد البيانات'}</span>${S.T?`<span id="tm" class="tm ${S.r<60?'low':''}">${mmss(S.r)}</span>`:`<span>${S.m=='e'?'اختبار':'تدريب'}</span>`}</div>
@@ -642,7 +658,7 @@ function render(){
  <button class="btn sm" data-a="${last?'fin':'next'}">${last?'إنهاء ✔':'التالي'}</button></div></div>`}
 function finish(){
  clearInterval(S.tm);
- const ok=S.L.filter((q,i)=>S.A[i]!=null&&q.o[S.A[i]].c).length,n=S.L.length,p=Math.round(ok/n*100);
+ const ok=S.L.filter((q,i)=>S.A[i]!=null&&q.o[S.A[i]].c).length,n=S.L.length,p=Math.round(ok/n*100);recordP(S.sj,S.pt,p);S.fin=1;clearSave();
   const bad=S.L.map((q,i)=>[q,i]).filter(([q,i])=>!(S.A[i]!=null&&q.o[S.A[i]].c));
  app.innerHTML=`<h1>النتيجة</h1><div class="card sc"><div class="ring" style="--p:${p}"><span>${p}%</span></div>
  <h3>${ok} من ${n} ${p>=85?'🔥 ممتاز!':p>=50?'👍 جيد، كمل تدريب':'💪 محتاج مراجعة'}</h3>
@@ -650,15 +666,15 @@ function finish(){
  ${bad.length?`<div class="card"><h3>مراجعة الأخطاء</h3>${bad.map(([q,i])=>`<div class="rv">${q.q}${q.g?`<div class="fig" data-a="zoom">${F[q.g]}</div>`:''}<small>✔ ${q.o.find(o=>o.c).t}</small>${S.A[i]!=null?`<span style="color:#f87171">✘ ${q.o[S.A[i]].t}</span>`:'<span style="color:#f87171">لم تُجب</span>'}</div>`).join('')}</div>`:''}`;
  scrollTo(0,0)}
 document.addEventListener('click',e=>{
- const c=e.target.closest('.chip');if(c){const g=c.dataset.g;sel[g]='nt'.includes(g)?+c.dataset.v:c.dataset.v;const bx=c.parentNode;bx.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x==c));mv(bx,1);return}
- const o=e.target.closest('.opt');if(o){if(S.m=='p'&&S.A[S.i]!=null)return;S.A[S.i]=+o.dataset.k;try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}return paint()}
+ const c=e.target.closest('.chip');if(c){const g=c.dataset.g;sel[g]='nt'.includes(g)?+c.dataset.v:c.dataset.v;const bx=c.parentNode;bx.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x==c));mv(bx,1);if(g=='s'){sel.pt='all';const pc=$('#ptc');if(pc){pc.innerHTML=ptHTML();pills()}}return}
+ const o=e.target.closest('.opt');if(o){if(S.m=='p'&&S.A[S.i]!=null)return;S.A[S.i]=+o.dataset.k;try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}save();return paint()}
  const a=e.target.closest('[data-a]');if(!a)return;
  const k=a.dataset.a;
  if(k=='zoom'){lb.innerHTML=a.innerHTML;lb.classList.add('on')}
  else if(k=='start')start();else if(k=='home')home();else if(k=='fin')finish();
  else if(k=='next'){S.i++;render()}else if(k=='prev'){S.i--;render()}
- else if(k=='game')game();else if(k=='mil')mil();else if(k=='milstart')milstart(a.dataset.s);else if(k=='mans')mans(+a.dataset.k);else if(k=='mlife')mlife(a.dataset.l);else if(k=='mwalk')mwalk();else if(k=='greplay')gstart();else if(k=='theme')th();
- else if(k=='shx')share('جبت '+a.dataset.p+'% في اختبار '+(S.sj=='p'?'تصميم البرامج':'قواعد البيانات')+' 🏆 اتحداك تعدّيني!');
+ else if(k=='game')game();else if(k=='mil')mil();else if(k=='milstart')milstart(a.dataset.s);else if(k=='mans')mans(+a.dataset.k);else if(k=='mlife')mlife(a.dataset.l);else if(k=='mwalk')mwalk();else if(k=='greplay')gstart();else if(k=='theme')th();else if(k=='resume')resume();else if(k=='discard')two(a,'تأكيد المسح؟',()=>{clearSave();home()});else if(k=='clrp')two(a,'تأكيد المسح؟',()=>{try{localStorage.removeItem(PK)}catch(e){}home()});
+ else if(k=='shx')share('جبت '+a.dataset.p+'% في اختبار '+(S.sj=='p'?'تصميم البرامج':'قواعد البيانات')+(S.pt!=='all'&&S.pt!=null?' (الجزء '+(+S.pt+1)+')':'')+' 🏆 اتحداك تعدّيني!');
  else if(k=='shg')share('جبت '+G.s+' نقطة في لعبة Gold Rush 🪙 اتحداك تعدّيني!');
  else if(k=='end'){if(S.ce)finish();else{S.ce=1;a.textContent='تأكيد الإنهاء؟';setTimeout(()=>{if(S.ce&&a.isConnected){S.ce=0;a.textContent='إنهاء'}},3000)}}});
 function th(){const l=document.documentElement.classList.toggle('lt');$('#th').textContent=l?'🌙':'☀️';{const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=l?'#f2f2f7':'#050508'}try{localStorage.th=l?1:0}catch(e){}}
