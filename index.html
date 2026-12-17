@@ -133,12 +133,28 @@ main{padding-top:82px}
 .lt{--bg:#f2f2f7;--t:#1c1c1e}
 .lt .chip.on,.lt .btn.go{background:linear-gradient(135deg,#0a84ff,#5e5ce6);color:#fff}
 .lt .opt.sel{background:rgba(10,132,255,.18)}.lt .opt.ok{background:rgba(48,209,88,.25)}.lt .opt.no{background:rgba(255,69,58,.22)}
-.lt h3{color:#6e6e73}.lt .tm{color:#c77c00}.lt .tag{background:rgba(0,0,0,.06);color:#0a84ff}
+.lt h3{color:#6e6e73}.lt .tm{color:#c77c00}.lt .tm.low{color:#e11d48}.lt .tag{background:rgba(0,0,0,.06);color:#0a84ff}
 .lt .ring{background:conic-gradient(#0a84ff calc(var(--p)*1%),rgba(0,0,0,.1) 0)}.lt .ring span{background:#f2f2f7}
 .lt .badge{filter:drop-shadow(0 1px 3px rgba(0,0,0,.18))}
 .lt .badge stop:nth-child(1){stop-color:#1c1c1e}.lt .badge stop:nth-child(2){stop-color:#2a2a44}.lt .badge stop:nth-child(3){stop-color:#3b3b8f}
 button:focus-visible,input:focus-visible{outline:2px solid #0a84ff;outline-offset:2px}
 .lt .wm{opacity:.07}.lt .wm b{background:#1c1c1e;-webkit-background-clip:text;background-clip:text}
+
+/* ===== وضع خفيف: بيشتغل تلقائياً على الأجهزة الضعيفة فقط ===== */
+.lite .bg::before,.lite .bg::after{animation:none;will-change:auto}
+.lite h1,.lite .btn.go,.lite .badge{animation:none!important}
+.lite .badge path{animation-duration:.01s!important;animation-delay:0s!important}
+.lite #app.in>*{animation:none!important}
+.lite .ring{animation:none}
+.lite .jelly,.lite .opt.sel,.lite .opt.ok,.lite .opt.no,.lite .chip.on{animation:none}
+.lite .card::before{display:none}
+.lite .chip::after,.lite .btn::after,.lite .opt::after{display:none}
+.lite .chip,.lite .btn,.lite .opt{box-shadow:0 2px 6px rgba(0,0,0,.25)!important;transition:background .2s,border-color .2s!important}
+.lt.lite .chip,.lt.lite .btn,.lt.lite .opt{box-shadow:0 2px 6px rgba(0,0,0,.08)!important}
+.lite .chip:active,.lite .btn:active,.lite .opt:active{transform:scale(.97);filter:none}
+.lite .pill{transition:transform .2s,width .2s,height .2s;box-shadow:none!important}
+.lite .tm.low{animation:none}
+@media(hover:hover){.lite .btn:hover,.lite .chip:hover,.lite .opt:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -146,6 +162,29 @@ button:focus-visible,input:focus-visible{outline:2px solid #0a84ff;outline-offse
 <button id="th" class="btn" data-a="theme">☀️</button><main id="app"><p style="text-align:center;padding:40px;color:#f5c542">⏳ جاري التحميل...</p></main><div id="lb"></div>
 <script>window.onerror=function(m,u,l){var a=document.getElementById("app");if(a)a.innerHTML='<div style="padding:20px;direction:ltr;color:#f87171;word-break:break-all">Error: '+m+" (line "+l+")</div>"};</script>
 <script>
+/* كشف الجهاز الضعيف: أول مرة بالمواصفات، وبعدها بقياس سلاسة العرض الفعلية */
+(function(){
+ var d=document.documentElement,n=navigator,c=n.connection||{};
+ function on(save){d.classList.add('lite');if(save){try{localStorage.lite=1}catch(e){}}}
+ var saved=0;try{saved=localStorage.lite==1}catch(e){}
+ if(saved||c.saveData||(n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency&&n.hardwareConcurrency<=2)){on(0);return}
+ var last=0,frames=0,bad=0,t0=0;
+ function tick(t){
+  if(!t0){t0=last=t}
+  frames++;
+  var dt=t-last;
+  if(dt>3000){last=t;frames=0}
+  else if(dt>=1500){
+   var fps=frames*1000/dt;last=t;frames=0;
+   if(t-t0>1600){bad=fps<28?bad+1:Math.max(0,bad-1);if(bad>=3){on(1);return}}
+   if(t-t0>25000)return
+  }
+  requestAnimationFrame(tick)}
+ requestAnimationFrame(tick)
+})();
+</script>
+<script>
+const $=s=>document.querySelector(s);
 const SV=(w,h,b)=>`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg"><defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0L8,4L0,8" style="fill:#e11d48;stroke:none"/></marker></defs>${b}</svg>`;
 const bx=(k,x,y,w,h,t)=>{const m=x+w/2;let p=k=='o'?`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h/2}"/>`:k=='r'?`<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`:k=='p'?`<polygon points="${x+14},${y} ${x+w},${y} ${x+w-14},${y+h} ${x},${y+h}"/>`:`<polygon points="${m},${y} ${x+w},${y+h/2} ${m},${y+h} ${x},${y+h/2}"/>`;return p+`<text x="${m}" y="${y+h/2+5}" text-anchor="middle">${t}</text>`};
 const ar=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#a)"/>`;
@@ -612,7 +651,7 @@ document.addEventListener('click',e=>{
  else if(k=='shx')share('جبت '+a.dataset.p+'% في اختبار '+(S.sj=='p'?'تصميم البرامج':'قواعد البيانات')+' 🏆 اتحداك تعدّيني!');
  else if(k=='shg')share('جبت '+G.s+' نقطة في لعبة Gold Rush 🪙 اتحداك تعدّيني!');
  else if(k=='end'){if(S.ce)finish();else{S.ce=1;a.textContent='تأكيد الإنهاء؟';setTimeout(()=>{if(S.ce&&a.isConnected){S.ce=0;a.textContent='إنهاء'}},3000)}}});
-function th(){const l=document.documentElement.classList.toggle('lt');$('#th').textContent=l?'🌙':'☀️';try{localStorage.th=l?1:0}catch(e){}}
+function th(){const l=document.documentElement.classList.toggle('lt');$('#th').textContent=l?'🌙':'☀️';{const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=l?'#f2f2f7':'#050508'}try{localStorage.th=l?1:0}catch(e){}}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function share(t){
  const f=t+'\n'+location.href,m=s=>{const e=$('#pm');if(e)e.textContent=s};
