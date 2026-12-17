@@ -155,6 +155,16 @@ button:focus-visible,input:focus-visible{outline:2px solid #0a84ff;outline-offse
 .lite .pill{transition:transform .2s,width .2s,height .2s;box-shadow:none!important}
 .lite .tm.low{animation:none}
 @media(hover:hover){.lite .btn:hover,.lite .chip:hover,.lite .opt:hover{transform:none}}
+
+/* ===== تثبيت الطبقات الثابتة عشان مفيش تعليق عند أول/آخر الصفحة ===== */
+html{overscroll-behavior-y:none}
+.bg,.wm{contain:layout paint;backface-visibility:hidden}
+.wm{will-change:transform}
+@supports (height:100lvh){
+ .bg{inset:auto;top:-30lvh;left:-30vw;width:160vw;height:160lvh}
+ .wm{inset:auto;top:0;left:0;width:100vw;height:100lvh;font-size:min(50vw,44lvh)}
+ #lb svg{max-height:92lvh}
+}
 </style>
 </head>
 <body>
@@ -660,7 +670,7 @@ async function share(t){
 function mv(c,an){const p=c.querySelector('.pill'),a=c.querySelector('.chip.on');if(!p||!a)return;p.style.transition=an?'':'none';p.style.width=a.offsetWidth+'px';p.style.height=a.offsetHeight+'px';p.style.transform='translate('+a.offsetLeft+'px,'+a.offsetTop+'px)'}
 function pills(){document.querySelectorAll('.chips').forEach(c=>{if(!c.querySelector('.pill')){const p=document.createElement('i');p.className='pill';c.prepend(p)}mv(c,0)})}
 const _home=home;home=function(){_home();pills()};
-addEventListener('resize',pills);addEventListener('load',pills);
+let _pw=innerWidth,_pt;addEventListener('resize',()=>{if(innerWidth===_pw)return;_pw=innerWidth;clearTimeout(_pt);_pt=setTimeout(pills,120)});addEventListener('load',pills);
 function paint(){const q=S.L[S.i],pk=S.A[S.i],lk=S.m=='p'&&pk!=null;document.querySelectorAll('.opt').forEach((b,k)=>{b.classList.remove('ok','no','sel');const c=lk?(q.o[k].c?'ok':pk==k?'no':''):(pk==k?'sel':'');if(c)b.classList.add(c)})}
 function hl(b,e){const r=b.getBoundingClientRect();b.style.setProperty('--x',e.clientX-r.left+'px');b.style.setProperty('--y',e.clientY-r.top+'px')}
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.chip,.btn,.opt');if(b)hl(b,e)},{passive:true});
